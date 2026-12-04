@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Diamond Price Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Diamond Price Prediction</h1>
+
+        <p class="subtitle">
+            Estimate the price of a diamond using
+            a Random Forest regression model.
+        </p>
+
+        <form action="{{ url_for('predict') }}" method="post">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="carat">Carat Weight</label>
+                    <input type="number" id="carat"
+                           name="carat" step="any"
+                           min="0.01" placeholder="0.23" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cut">Cut Quality</label>
+                    <select id="cut" name="cut" required>
+                        <option value="Fair">Fair</option>
+                        <option value="Good">Good</option>
+                        <option value="Very Good">Very Good</option>
+                        <option value="Premium">Premium</option>
+                        <option value="Ideal">Ideal</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="color">Color Grade</label>
+                    <select id="color" name="color" required>
+                        <option>D</option>
+                        <option>E</option>
+                        <option>F</option>
+                        <option>G</option>
+                        <option>H</option>
+                        <option>I</option>
+                        <option>J</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="clarity">Clarity Grade</label>
+                    <select id="clarity" name="clarity" required>
+                        <option>I1</option>
+                        <option>SI2</option>
+                        <option>SI1</option>
+                        <option>VS2</option>
+                        <option>VS1</option>
+                        <option>VVS2</option>
+                        <option>VVS1</option>
+                        <option>IF</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="depth">Depth (%)</label>
+                    <input type="number" id="depth"
+                           name="depth" step="any"
+                           min="0.01" placeholder="61.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="table">Table (%)</label>
+                    <input type="number" id="table"
+                           name="table" step="any"
+                           min="0.01" placeholder="55" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="x">Length (mm)</label>
+                    <input type="number" id="x"
+                           name="x" step="any"
+                           min="0.01" placeholder="3.95" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="y">Width (mm)</label>
+                    <input type="number" id="y"
+                           name="y" step="any"
+                           min="0.01" placeholder="3.98" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="z">Height (mm)</label>
+                    <input type="number" id="z"
+                           name="z" step="any"
+                           min="0.01" placeholder="2.43" required>
+                </div>
+
+            </div>
+
+            <button type="submit">Predict Diamond Price</button>
+
+        </form>
+
+        {% if predicted_text %}
+        <div class="result">
+            <h2>Estimated Diamond Price</h2>
+            <p>{{ predicted_text }}</p>
+        </div>
+        {% endif %}
+
+        {% if error_text %}
+        <p class="error">{{ error_text }}</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
